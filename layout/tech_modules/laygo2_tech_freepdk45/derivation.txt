@@ -1,0 +1,142 @@
+Derivation for laygo2_tech_freepdk45 from freepdk45.facts.yaml
+choices: {'rail_via_rows': 2, 'row_h_max_factor': 5}
+
+GRID = 5    set by: integer nm multiple of process.grid
+             2.5  process.grid
+CO = 65    set by: contact.size
+              65  contact.size
+V1 = 65    set by: via1.size
+              65  via1.size
+V2 = 65    set by: via2.size
+              65  via2.size
+V3 = 65    set by: via3.size
+              65  via3.size
+V4 = 140    set by: via4.size
+             140  via4.size
+CO_SP = 75    set by: contact.space_min
+              75  contact.space_min
+ACT_CO = 5    set by: enc.active_contact.all
+               5  enc.active_contact.all
+MW = 70    set by: metal2.width_min; metal3.width_min; contact + enc.metal1_contact.all; via1 + enc.metal1_via1.all; via1 + enc.metal2_via1.all; via2 + enc.metal2_via2.all; via2 + enc.metal3_via2.all
+              65  metal1.width_min
+              70  metal2.width_min
+              70  metal3.width_min
+              70  contact + enc.metal1_contact.all
+              70  via1 + enc.metal1_via1.all
+              70  via1 + enc.metal2_via1.all
+              70  via2 + enc.metal2_via2.all
+              70  via2 + enc.metal3_via2.all
+M_EXT = 35    set by: enc.metal1_contact.opposite; enc.metal1_via1.opposite; enc.metal2_via1.opposite; enc.metal2_via2.opposite; enc.metal3_via2.opposite; enc.metal3_via3.opposite
+              35  enc.metal1_contact.opposite
+               0  enc.metal1_contact.all
+              35  enc.metal1_via1.opposite
+               0  enc.metal1_via1.all
+              35  enc.metal2_via1.opposite
+               0  enc.metal2_via1.all
+              35  enc.metal2_via2.opposite
+               0  enc.metal2_via2.all
+              35  enc.metal3_via2.opposite
+               0  enc.metal3_via2.all
+              35  enc.metal3_via3.opposite
+               0  enc.metal3_via3.all
+               0  enc.metal4_via3.opposite
+               0  enc.metal4_via3.all
+               0  enc.metal4_via4.opposite
+               0  enc.metal4_via4.all
+               0  enc.metal5_via4.opposite
+               0  enc.metal5_via4.all
+PAD_EX = 5    set by: enc.poly_contact.all
+               5  enc.poly_contact.all
+PAD_EY = 5    set by: enc.poly_contact.all; enc.poly_contact.opposite
+               5  enc.poly_contact.all
+               5  enc.poly_contact.opposite
+ACT_X = 40    set by: contact half + enc.active_contact.all
+              40  contact half + enc.active_contact.all
+PITCH_HALF = 95    set by: contact.space_to_gate_min + gate half + contact half; poly.gate_space_min
+              95  contact.space_to_gate_min + gate half + contact half
+            95.0  poly.gate_space_min
+            67.5  metal1.space_min between column straps
+            70.0  metal3.space_min between column wires
+            70.0  contact.space_min across columns
+            70.0  via1.space_min across columns
+            70.0  via2.space_min across columns
+            75.0  poly.field_space_min between gate pads
+            80.0  active.space_min between abutted pieces
+STEP_X = 0    set by: no shift needed; poly.active_ext_min past the first wide gate
+               0  no shift needed
+               0  poly.active_ext_min past the first wide gate
+PITCH = 190    set by: 2 x PITCH_HALF
+VIA_SPACE = {'via1': 75, 'via2': 75, 'via3': 75, 'via4': 140}    set by: viaN.space_min on the grid
+POWER_ROW_DY = 70    set by: half the largest via1-via3 cut + space, on the grid
+             140  via1
+             140  via2
+             140  via3
+LADDER_PITCH = 140    set by: via1.size + via1.space_min; via2.size + via2.space_min (stacked via2)
+             140  via1.size + via1.space_min
+             140  via2.size + via2.space_min (stacked via2)
+RAIL_HW = 140    set by: choice: 2 via1 row(s) at +-POWER_ROW_DY, each cut M_EXT inside the rail
+            32.5  metal1.width_min
+              35  tap contact + enc.metal1_contact.all
+             140  choice: 2 via1 row(s) at +-POWER_ROW_DY, each cut M_EXT inside the rail
+TAP_HW = 45    set by: active.width_min
+            45.0  active.width_min
+            37.5  contact + enc.active_contact.all
+WELL_EXT = 100    set by: tap + active.enc_by_well_min
+             100  tap + active.enc_by_well_min
+IMP_X = 0    set by: implant.enc_active_min (tap active reaches the template edge)
+               0  implant.enc_active_min (tap active reaches the template edge)
+IMP_BOT = 140    set by: rail edge
+             140  rail edge
+              45  tap + implant.enc_active_min
+Y_IMP_MIN = 60    set by: tap contact + implant.space_to_contact_min
+              45  tap + implant.enc_active_min
+              45  implant.space_to_opposite_active_min
+              60  tap contact + implant.space_to_contact_min
+             -95  implant.width_min (tap implant band)
+POLY_EXT = 50    set by: poly.endcap_min
+              50  poly.endcap_min
+Y_ACT = 235    set by: rail + metal1.space_min to drain straps
+             125  tap + active.space_min
+              45  tap + active.space_np_min
+             130  implant boundary + max(implant.gate_endcap_enc, enc_active, space_to_opposite)
+             145  tap + poly.space_to_active + endcap
+             235  rail + metal1.space_min to drain straps
+              80  implant.space_to_contact_min to device contacts
+Y_IMP = 165    set by: Y_ACT - device implant enclosure
+T_D = 270    set by: drain strap end (via1 + M_EXT) clears the rail
+             270  drain strap end (via1 + M_EXT) clears the rail
+             140  metal2.space_min to a metal2 pad on the rail (power stacks)
+           230.0  dense power grid's rail metal2 strip (210 nm tall) + its metal2 spacing (wide-metal table) to the drain bar
+GATE_CLEAR = 100    set by: gate metal1 bar half + metal1.space_min
+           100.0  gate metal1 bar half + metal1.space_min
+T_G_MIN = 410    set by: T_D + MW + metal2.space_min
+POLY_ACT_SP = 50    set by: poly.space_to_active_min
+              50  poly.space_to_active_min
+GATE_ACT_SP = 70    set by: implant.gate_endcap_enc_min (implants change at the gate row)
+               0  nwell.space_to_nactive_min (wells change at the gate row)
+              55  active.enc_by_well_min
+              70  implant.gate_endcap_enc_min (implants change at the gate row)
+               0  implant.enc_active_min
+W_MIN = 90    set by: active.width_min
+              90  active.width_min
+               0  device.nmos.w_min
+               0  device.pmos.w_min
+M3_SPACE = 70    set by: metal3.space_min
+              70  metal3.space_min
+VIA2_SPACE = 75    set by: via2.space_min
+              75  via2.space_min
+M5_SPACE = 140    set by: metal5.space_min
+             140  metal5.space_min
+STRAP_W = 140    set by: metal4.width_min; metal5.width_min; V4 + 2 x enc.metal4_via4.all; V4 + 2 x enc.metal5_via4.all
+             140  metal4.width_min
+             140  metal5.width_min
+              65  V3 + 2 x enc.metal4_via3.all
+             140  V4 + 2 x enc.metal4_via4.all
+             140  V4 + 2 x enc.metal5_via4.all
+STRAP_POLICY = drc_floor    set by: STRAP_W is the DRC floor; electrical facts do not change it
+
+H_MIN = 890 (lowest row: narrowest fingers both sides)
+FINGER_H_MAX = 1750 (device.finger_h_max, an assumption)
+H_MAX = 4150 (lowest row for two FINGER_H_MAX fingers, on 2 grid steps)
+
+ELEC: written (the generator's electrical check can run); sources in tech_data.yaml elec.SOURCE
