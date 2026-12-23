@@ -1,0 +1,9 @@
+# Python packages for the chain generator and the laygo2 tech skill, at the versions they were tested with.
+#   pip install -r requirements.txt
+# laygo2 comes from its GitHub repository (the PyPI release differs from it), pinned to the tested commit.
+laygo2 @ git+https://github.com/niftylab/laygo2.git@93d3c43a4ca6b50dab054f28014af7f5477f3f80
+gdspy==1.6.13          # no wheel for newer Pythons: pip builds it, which needs a C compiler
+numpy==2.0.2
+matplotlib==3.9.4
+pillow==11.3.0
+PyYAML==6.0.3

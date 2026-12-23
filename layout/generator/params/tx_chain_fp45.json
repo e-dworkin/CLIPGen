@@ -1,0 +1,103 @@
+{
+  "cellname": "tx_chain_fp45",
+  "libname": "clipgen_layout",
+  "source": null,
+  "exported_from": "FreePDK45 CLIPGen run 20260714_160910 (silicon, 20 mm reach, 100 um bump pitch, 16 Gb/s): link_library/txip.scs",
+  "subckt": "tx",
+  "ports": {
+    "in": "in",
+    "out": "eq_node",
+    "vdd": "VDD",
+    "vss": "VSS"
+  },
+  "l_nm": 50,
+  "max_row_nm": 58140,
+  "max_row_source": "area.csv of that run",
+  "max_row_h": null,
+  "lane_height_um": {
+    "pad_band": 33.41,
+    "pitch": 69.21
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "in": "in",
+      "out": "out1",
+      "nf": 1,
+      "nmos": {
+        "w_req_nm": 400.0,
+        "w_nm": 400,
+        "w_finger_nm": 400,
+        "n_wide": 0,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 600.0,
+        "w_nm": 600,
+        "w_finger_nm": 600,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    },
+    {
+      "stage": 2,
+      "in": "out1",
+      "out": "out2",
+      "nf": 2,
+      "nmos": {
+        "w_req_nm": 1600.0,
+        "w_nm": 1600,
+        "w_finger_nm": 800,
+        "n_wide": 0,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 2400.0,
+        "w_nm": 2400,
+        "w_finger_nm": 1200,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    },
+    {
+      "stage": 3,
+      "in": "out2",
+      "out": "out3",
+      "nf": 6,
+      "nmos": {
+        "w_req_nm": 6400.0,
+        "w_nm": 6400,
+        "w_finger_nm": 1065,
+        "n_wide": 2,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 9600.0,
+        "w_nm": 9600,
+        "w_finger_nm": 1600,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    },
+    {
+      "stage": 4,
+      "in": "out3",
+      "out": "eq_node",
+      "nf": 24,
+      "nmos": {
+        "w_req_nm": 25600.0,
+        "w_nm": 25600,
+        "w_finger_nm": 1065,
+        "n_wide": 8,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 38400.0,
+        "w_nm": 38400,
+        "w_finger_nm": 1600,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    }
+  ]
+}

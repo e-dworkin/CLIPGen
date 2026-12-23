@@ -1,0 +1,63 @@
+{
+  "cellname": "rx_chain_fp45",
+  "libname": "clipgen_layout",
+  "source": null,
+  "exported_from": "FreePDK45 CLIPGen run 20260714_160910 (silicon, 20 mm reach, 100 um bump pitch, 16 Gb/s): link_library/rxip.scs",
+  "subckt": "rx",
+  "ports": {
+    "in": "PAD",
+    "out": "out",
+    "vdd": "VDD",
+    "vss": "VSS"
+  },
+  "l_nm": 50,
+  "max_row_nm": 58140,
+  "max_row_source": "area.csv of that run",
+  "max_row_h": null,
+  "lane_height_um": {
+    "pad_band": 52.79,
+    "pitch": 88.59
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "in": "PAD",
+      "out": "out1",
+      "nf": 1,
+      "nmos": {
+        "w_req_nm": 400.0,
+        "w_nm": 400,
+        "w_finger_nm": 400,
+        "n_wide": 0,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 600.0,
+        "w_nm": 600,
+        "w_finger_nm": 600,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    },
+    {
+      "stage": 2,
+      "in": "out1",
+      "out": "out",
+      "nf": 3,
+      "nmos": {
+        "w_req_nm": 1200.0,
+        "w_nm": 1200,
+        "w_finger_nm": 400,
+        "n_wide": 0,
+        "error_nm": 0.0
+      },
+      "pmos": {
+        "w_req_nm": 1800.0,
+        "w_nm": 1800,
+        "w_finger_nm": 600,
+        "n_wide": 0,
+        "error_nm": 0.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "source": null,
+  "exported_from": "FreePDK45 CLIPGen run 20260714_160910 (silicon, 20 mm reach, 100 um bump pitch, 16 Gb/s): link_library/rxip.scs",
+  "subckt": "rx",
+  "dropped": [
+    "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+    "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+    "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "devices": [
+    {
+      "laygo2": "mn1",
+      "clipgen": [
+        "xnm1"
+      ],
+      "stage": 1,
+      "type": "n",
+      "w_clipgen_nm": 400.0,
+      "nf": 1,
+      "w_finger_nm": 400,
+      "n_wide": 0,
+      "w_drawn_nm": 400,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp1",
+      "clipgen": [
+        "xpm1"
+      ],
+      "stage": 1,
+      "type": "p",
+      "w_clipgen_nm": 600.0,
+      "nf": 1,
+      "w_finger_nm": 600,
+      "n_wide": 0,
+      "w_drawn_nm": 600,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mn2",
+      "clipgen": [
+        "xnm2"
+      ],
+      "stage": 2,
+      "type": "n",
+      "w_clipgen_nm": 1200.0,
+      "nf": 3,
+      "w_finger_nm": 400,
+      "n_wide": 0,
+      "w_drawn_nm": 1200,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp2",
+      "clipgen": [
+        "xpm2"
+      ],
+      "stage": 2,
+      "type": "p",
+      "w_clipgen_nm": 1800.0,
+      "nf": 3,
+      "w_finger_nm": 600,
+      "n_wide": 0,
+      "w_drawn_nm": 1800,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    }
+  ]
+}

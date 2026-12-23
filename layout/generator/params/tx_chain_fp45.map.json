@@ -1,0 +1,131 @@
+{
+  "source": null,
+  "exported_from": "FreePDK45 CLIPGen run 20260714_160910 (silicon, 20 mm reach, 100 um bump pitch, 16 Gb/s): link_library/txip.scs",
+  "subckt": "tx",
+  "dropped": [
+    "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+    "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "devices": [
+    {
+      "laygo2": "mn1",
+      "clipgen": [
+        "xnm1"
+      ],
+      "stage": 1,
+      "type": "n",
+      "w_clipgen_nm": 400.0,
+      "nf": 1,
+      "w_finger_nm": 400,
+      "n_wide": 0,
+      "w_drawn_nm": 400,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp1",
+      "clipgen": [
+        "xpm1"
+      ],
+      "stage": 1,
+      "type": "p",
+      "w_clipgen_nm": 600.0,
+      "nf": 1,
+      "w_finger_nm": 600,
+      "n_wide": 0,
+      "w_drawn_nm": 600,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mn2",
+      "clipgen": [
+        "xnm2"
+      ],
+      "stage": 2,
+      "type": "n",
+      "w_clipgen_nm": 1600.0,
+      "nf": 2,
+      "w_finger_nm": 800,
+      "n_wide": 0,
+      "w_drawn_nm": 1600,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp2",
+      "clipgen": [
+        "xpm2"
+      ],
+      "stage": 2,
+      "type": "p",
+      "w_clipgen_nm": 2400.0,
+      "nf": 2,
+      "w_finger_nm": 1200,
+      "n_wide": 0,
+      "w_drawn_nm": 2400,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mn3",
+      "clipgen": [
+        "xnm3"
+      ],
+      "stage": 3,
+      "type": "n",
+      "w_clipgen_nm": 6400.0,
+      "nf": 6,
+      "w_finger_nm": 1065,
+      "n_wide": 2,
+      "w_drawn_nm": 6400,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp3",
+      "clipgen": [
+        "xpm3"
+      ],
+      "stage": 3,
+      "type": "p",
+      "w_clipgen_nm": 9600.0,
+      "nf": 6,
+      "w_finger_nm": 1600,
+      "n_wide": 0,
+      "w_drawn_nm": 9600,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mn4",
+      "clipgen": [
+        "xnm4"
+      ],
+      "stage": 4,
+      "type": "n",
+      "w_clipgen_nm": 25600.0,
+      "nf": 24,
+      "w_finger_nm": 1065,
+      "n_wide": 8,
+      "w_drawn_nm": 25600,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    },
+    {
+      "laygo2": "mp4",
+      "clipgen": [
+        "xpm4"
+      ],
+      "stage": 4,
+      "type": "p",
+      "w_clipgen_nm": 38400.0,
+      "nf": 24,
+      "w_finger_nm": 1600,
+      "n_wide": 0,
+      "w_drawn_nm": 38400,
+      "error_pct": 0.0,
+      "l_nm": 50.0
+    }
+  ]
+}
