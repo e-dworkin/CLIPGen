@@ -1,0 +1,6565 @@
+{
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_000/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2804999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.9208e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0992e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.1487999999999995e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3122699999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.9684e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.301359999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001344818,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00020172269999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.000430511,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0006457664999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.001378177,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1",
+      "xpm8_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0020672654999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_001/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.8872e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.8307999999999996e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.9039e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.33559e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.301359999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00019820009999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0002973001,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm6_0",
+      "xnm6_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0009351144,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6_0",
+      "xpm6_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0014026715999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_002/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.0146999999999998e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.522e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.5738e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.8607e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.5287e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.793100000000001e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6561e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.48415e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.301359999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00010656129999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0001598419,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "out8",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00027030619999999996,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0004054593,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out8",
+    "out": "out9",
+    "n": {
+     "insts": [
+      "xnm9"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0006856658999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm9_0",
+      "xpm9_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0010284989,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out9",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm10_0",
+      "xnm10_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0017392784999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm10_0",
+      "xpm10_1",
+      "xpm10_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0026089178,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_003/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.9208e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.8811e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 9.2232e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.3834899999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.4289e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.643349999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0002126708,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00031900619999999995,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6_0",
+      "xnm6_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0010212213,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6_0",
+      "xpm6_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0015318318999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7_0",
+      "xnm7_1",
+      "xnm7_2",
+      "xnm7_3",
+      "xnm7_4",
+      "xnm7_5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0049037896,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7_0",
+      "xpm7_1",
+      "xpm7_2",
+      "xpm7_3",
+      "xpm7_4",
+      "xpm7_5",
+      "xpm7_6",
+      "xpm7_7",
+      "xpm7_8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.007355684399999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1",
+      "xnm8_2",
+      "xnm8_3",
+      "xnm8_4",
+      "xnm8_5",
+      "xnm8_6",
+      "xnm8_7",
+      "xnm8_8",
+      "xnm8_9",
+      "xnm8_10",
+      "xnm8_11",
+      "xnm8_12",
+      "xnm8_13",
+      "xnm8_14",
+      "xnm8_15",
+      "xnm8_16",
+      "xnm8_17",
+      "xnm8_18",
+      "xnm8_19",
+      "xnm8_20",
+      "xnm8_21",
+      "xnm8_22",
+      "xnm8_23",
+      "xnm8_24",
+      "xnm8_25",
+      "xnm8_26"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.023547445700000013,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1",
+      "xpm8_2",
+      "xpm8_3",
+      "xpm8_4",
+      "xpm8_5",
+      "xpm8_6",
+      "xpm8_7",
+      "xpm8_8",
+      "xpm8_9",
+      "xpm8_10",
+      "xpm8_11",
+      "xpm8_12",
+      "xpm8_13",
+      "xpm8_14",
+      "xpm8_15",
+      "xpm8_16",
+      "xpm8_17",
+      "xpm8_18",
+      "xpm8_19",
+      "xpm8_20",
+      "xpm8_21",
+      "xpm8_22",
+      "xpm8_23",
+      "xpm8_24",
+      "xpm8_25",
+      "xpm8_26",
+      "xpm8_27",
+      "xpm8_28",
+      "xpm8_29",
+      "xpm8_30",
+      "xpm8_31",
+      "xpm8_32",
+      "xpm8_33",
+      "xpm8_34",
+      "xpm8_35",
+      "xpm8_36",
+      "xpm8_37",
+      "xpm8_38",
+      "xpm8_39"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.035321168500000014,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_004/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 9.604e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.4406e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.3058e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.4586999999999996e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.5361e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.3042e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3291899999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.9937899999999998e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.19132e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.78697e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 7.66217e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00011493259999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001839644,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0002759466,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_005/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.799999999999999e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2804999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.497e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0992e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.993499999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3122699999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.55892e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.191759999999998e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001344818,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0002622395,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.000430511,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0008394965,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.001378177,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1",
+      "xpm8_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0026874450999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_006/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.8e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2804999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.5365999999999998e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0992e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.9191e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3122699999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.5747199999999997e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 5.0410899999999995e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001344818,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00016137819999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.000430511,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0005166132,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.001378177,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0016538123999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_007/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.687999999999999e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.3032999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.8872e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.8307999999999996e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0992e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.1487999999999995e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.9039e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.33559e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.93403e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.90104e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.2009e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.301359999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "out8",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 9.1248e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00013687200000000001,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out8",
+    "out": "out9",
+    "n": {
+     "insts": [
+      "xnm9"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00019820009999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm9"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0002973001,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out9",
+    "out": "out10",
+    "n": {
+     "insts": [
+      "xnm10"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out10",
+     "g": "out9",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.000430511,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm10"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out10",
+     "g": "out9",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0006457664999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out10",
+    "out": "out11",
+    "n": {
+     "insts": [
+      "xnm11_0",
+      "xnm11_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out11",
+     "g": "out10",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0009351144,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm11_0",
+      "xpm11_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out11",
+     "g": "out10",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0014026715999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out11",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm12_0",
+      "xnm12_1",
+      "xnm12_2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out11",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0020311650999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm12_0",
+      "xpm12_1",
+      "xpm12_2",
+      "xpm12_3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out11",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0030467477,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_008/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.2e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.8e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.56e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.84e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0002048,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0003072,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_009/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.303e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 9.832e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.2869e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.4169e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 5.6213e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.9409e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.38177e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.46032e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.3965000000000004e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.58958e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.348889999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.823489999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0002052228,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00021688869999999998,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0005044547999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_010/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.5317999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.8007e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.895699999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.106299999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.10427e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.64927e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00013974649999999998,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00016428129999999997,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0006291046,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0007395542,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6_0",
+      "xpm6_1",
+      "xpm6_2",
+      "xpm6_3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.002832076,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_011/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.1576e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6033e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.6402e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.4268e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.8599699999999997e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.5761099999999996e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.45547e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_012/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.3871999999999998e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 9.229e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.2006e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_013/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.5486999999999999e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.0041999999999998e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.8881e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.5213e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.7615e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.3299999999999995e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.4507299999999998e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.58921e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.152849999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.9899e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0001544746,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001001711,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00038782639999999994,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "out8",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0002514913,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0009736835,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out8",
+    "out": "out9",
+    "n": {
+     "insts": [
+      "xnm9"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0006313982,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm9_0",
+      "xpm9_1",
+      "xpm9_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0024445462,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out9",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm10_0",
+      "xnm10_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.001585199,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm10_0",
+      "xpm10_1",
+      "xpm10_2",
+      "xpm10_3",
+      "xpm10_4",
+      "xpm10_5",
+      "xpm10_6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.006137318599999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_014/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.558999999999999e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.657e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.8525e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.8737999999999997e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.0094999999999995e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0556e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.678e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.7778e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.87825e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.89983e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.06522e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.11192e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.79862e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "out8",
+    "n": {
+     "insts": [
+      "xnm8"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.89971e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out8",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0001904345,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out8",
+    "out": "out9",
+    "n": {
+     "insts": [
+      "xnm9"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001926224,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm9"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out9",
+     "g": "out8",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00041217,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out9",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm10"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.00041690559999999995,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm10"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out9",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0008920870999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/tx_015/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.517999999999999e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.048999999999999e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.5128e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6196e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.0441e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.2589e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.1253e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/link_library/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.56e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.84e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/tx/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.56e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.84e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/tx_channel/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.27e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.905e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0323e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.0483999999999996e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.28025e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.92038e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.06482e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.097229999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001290585,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00019358779999999998,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0004097623,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0006146434,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0013010000999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1",
+      "xpm8_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0019515001,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/tx_only/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 70.4  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 1313.4f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.27e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.905e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.0323e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.0483999999999996e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "out4",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.28025e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out4",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.92038e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out4",
+    "out": "out5",
+    "n": {
+     "insts": [
+      "xnm5"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.06482e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm5"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out5",
+     "g": "out4",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.097229999999999e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out5",
+    "out": "out6",
+    "n": {
+     "insts": [
+      "xnm6"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0001290585,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm6"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out6",
+     "g": "out5",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00019358779999999998,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out6",
+    "out": "out7",
+    "n": {
+     "insts": [
+      "xnm7"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0004097623,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm7"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out7",
+     "g": "out6",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0006146434,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out7",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm8_0",
+      "xnm8_1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 0.0013010000999999999,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm8_0",
+      "xpm8_1",
+      "xpm8_2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out7",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.0019515001,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "templates/freepdk45_liberate_template/txip/txip.scs": {
+  "subckt": "tx",
+  "ports": [
+   "in",
+   "VDD",
+   "VSS",
+   "txpad"
+  ],
+  "dropped": [
+   "Req eq_node txpad 'equalization==1 ? 1000  : 0.001'",
+   "Ceq txpad   VSS   'equalization==1 ? 575f  : 1e-30'"
+  ],
+  "stages": [
+   {
+    "in": "in",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "in",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out2",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out2",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out2",
+    "out": "out3",
+    "n": {
+     "insts": [
+      "xnm3"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.4e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm3"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out3",
+     "g": "out2",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.6e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out3",
+    "out": "eq_node",
+    "n": {
+     "insts": [
+      "xnm4"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.56e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm4"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "eq_node",
+     "g": "out3",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.84e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_000/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.999999999999997e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_001/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.519803507519137e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.2786321561205017e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.7396647931306024e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 9.952326867124029e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_002/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.612060699142792e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.17517360510954e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.9112306852156855e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 0.00011283613068962992,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_003/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.189499835934839e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.648116551958469e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 3.752922991802318e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.999151568670968e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_004/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.9288344080073257e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.889491953164209e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.325088341872711e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.7597172543640516e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_005/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 6.21864795934796e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6.911342836864675e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.023375277411842e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.2487589458747377e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_006/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.45595477334126e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.9297291107477416e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2122999932941298e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.2878115475768594e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_007/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.5565476557506306e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.077982125092875e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.4322112029338986e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.9651775201301754e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_008/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2000681926641526e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.1063596705340127e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.803817469388238e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.545246026652409e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_009/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.105673072463992e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.1683963903171742e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.4615426831225882e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 7.005081833868562e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_010/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.5549854927353407e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.985936659469899e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.942197789900072e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.9053182127356594e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_011/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 2.2126441325944128e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 3.237298852811568e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3806204311721829e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.019972788286238e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_012/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.0603070450803035e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.0391584298351769e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 8.1051665765738e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.6644350032975768e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_013/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.2168786274869063e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.3482278356924104e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 4.101574095592556e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_014/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 7.880139512367811e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.039838684898817e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 5.286498562376946e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.3684534719561377e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/co_opt/rx_015/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4.448186821224279e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 8.786385663528365e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.0885309210310016e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 2.1501463097770123e-05,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/link_library/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.8e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "results/20260714_160910_freepdk45_silicon_20mm_100um_16Gbps/rx/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1000000  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1000000  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 25.0   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.8e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ },
+ "templates/freepdk45_liberate_template/rxip/rxip.scs": {
+  "subckt": "rx",
+  "ports": [
+   "PAD",
+   "VDD",
+   "VSS",
+   "out"
+  ],
+  "dropped": [
+   "R_bias_hi       vterm VDD    'terminated==1 ? 1e6  : 1e9'",
+   "R_bias_lo       vterm VSS    'terminated==1 ? 1e6  : 1e9'",
+   "RT              PAD   vterm  'terminated==1 ? 50   : 1e9'"
+  ],
+  "stages": [
+   {
+    "in": "PAD",
+    "out": "out1",
+    "n": {
+     "insts": [
+      "xnm1"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 4e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm1"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out1",
+     "g": "PAD",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 6e-07,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   },
+   {
+    "in": "out1",
+    "out": "out",
+    "n": {
+     "insts": [
+      "xnm2"
+     ],
+     "type": "n",
+     "model": "nmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VSS",
+     "b": "VSS",
+     "w": 1.2e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    },
+    "p": {
+     "insts": [
+      "xpm2"
+     ],
+     "type": "p",
+     "model": "pmos_vtg",
+     "d": "out",
+     "g": "out1",
+     "s": "VDD",
+     "b": "VDD",
+     "w": 1.8e-06,
+     "l": 5e-08,
+     "nf_in": 1
+    }
+   }
+  ]
+ }
+}
