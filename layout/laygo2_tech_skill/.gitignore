@@ -1,0 +1,7 @@
+# Tool logs can contain license server paths; run output stays local.
+runs/
+# The skill's default output folder (<OUT> = local/<pdk>/): PDK facts, modules and verifier configs, which hold the
+# PDK's (often licensed) design rules and machine paths. Never commit it.
+local/
+verify_*/
+__pycache__/

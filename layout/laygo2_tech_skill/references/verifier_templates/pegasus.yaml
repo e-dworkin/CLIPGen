@@ -1,0 +1,12 @@
+# Verifier config template: Cadence Pegasus (PVL decks). If its license fails, try pvs.yaml.
+backend: pegasus
+gds_precision_m: <5.0e-10>          # deck input_scale: 2000 -> 5.0e-10 m (PVS rejects a coarser GDS)
+pegasus:
+  exe: <path/to/PEGASUS/bin/pegasus>        # keep the symlink: Cadence's wrapper picks the tool by name
+env_file: <path/to/license.env>     # license variables (KEY=VALUE, e.g. CDS_LIC_FILE), kept local; omit if the shell has them
+env: {}
+drc:
+  deck: <path/to/drc deck>
+  defines: []
+lvs:
+  deck: <path/to/lvs deck>          # relative includes in the deck are linked into the run folder

@@ -1,0 +1,9 @@
+# Negative controls template (run_controls.py). Needs a known-good layout the PDK ships.
+verifier: verifier.yaml
+gds: <path/to/known_good.gds>
+netlist: <path/to/known_good.cdl>
+top: <top cell>
+narrow: {layer: <metal1 GDS layer>, datatype: <0>, width_um: <below metal1 min width>, length_um: 0.5}
+swap_labels: [<port A>, <port B>]   # two ports topology can tell apart (not source/drain of one device)
+license_vars: []                    # license variables to remove for the no-license control; [] if none
+expect_baseline: {drc: pass, lvs: pass}

@@ -1,0 +1,16 @@
+# Verifier config template: Calibre (SVRF decks). Copy to <OUT>/verifier.yaml and fill the <...>.
+backend: calibre
+gds_precision_m: <5.0e-10>          # deck PRECISION: 2000 per um -> 5.0e-10 m
+calibre:
+  exe: <path/to/calibre>            # as the user's environment gives it; do not resolve symlinks
+  hier: true
+env_file: <path/to/calibre.env>     # license variables (KEY=VALUE), kept local; omit if the shell has them
+env:
+  PDK_DIR: <PDK_ROOT>               # if the decks include $PDK_DIR/...
+unset_env: []                       # e.g. [MGC_FDI_OA_VERSION] if the site sets an OA version Calibre rejects
+drc:
+  deck: <path/to/drc deck>
+  defines: []                       # #DEFINE switches the deck needs (read its header)
+lvs:
+  deck: <path/to/lvs deck>
+  source_system: SPICE

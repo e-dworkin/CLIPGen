@@ -1,0 +1,262 @@
+# Role catalog for <pdk>.facts.yaml: the PDK facts the builder needs.
+#
+# A role names WHAT a value means, independent of any deck's rule names. The agent
+# reads the PDK's rule deck (and layer map, LVS deck, tech file) and records, for
+# each role, the value the deck ENFORCES, with a source the validator can check.
+#
+# Units: lengths in nm (the deck's um values x 1000). "min" = the smallest legal
+# value; "size" = the one legal size (cuts). Enclosures are of the inner shape by
+# the outer layer.
+#
+# Fields per role:
+#   kind:      layer | rule | enclosure | table | device | value | note
+#   required:  true -> the builder cannot run without it
+#   def:       what the value means (map the deck onto this, not onto a rule name)
+#   used_by:   what reads it: geometry (the template's sizes; derivation.txt names the quantities), wiring (the
+#              chain generator's spacings, via arrays and straps), layers / labels (GDS layer map, pin text),
+#              devices (CDL model names), export (GDS units), electrical (rules.ELEC, written only with the whole
+#              group), tests (the chain generator's test suites), precondition (nothing reads the value; it records
+#              that the template's layout is legal, and the sweep tests it), report (free text for the report)
+#
+# Layers: gds = [layer, datatype] of the DRAWN shape; text = [layer, texttype] the
+# LVS deck reads labels from (it may differ from the drawn shape's datatype).
+# A layer fact may carry `virtuoso: <name>`, the layer's name in the PDK's Virtuoso
+# tech file (for the module's SKILL export); omitted = the logical name itself.
+
+process:
+  process.grid:
+    kind: value
+    required: true
+    def: Manufacturing grid enforced by the deck (OFFGRID / grid statement), nm. The builder may pick a coarser
+      multiple (FreePDK45 templates use 5 nm on a 2.5 nm grid).
+    used_by: [geometry]
+  process.gds_db_unit:
+    kind: value
+    required: true
+    def: GDS database unit the deck expects, in meters (SVRF PRECISION / PVL input_scale; 2000 per um = 5e-10 m).
+      The export must write this unit; PVS rejects a coarser one.
+    used_by: [export]
+  process.lvs_w_tolerance:
+    kind: value
+    required: false
+    def: Absolute tolerance, nm, the LVS deck allows between a device's extracted and source W (FreePDK45 TRACE PROPERTY
+      w w 4e-9 ABSOLUTE; in PVL, lvs_check_property w w -tolerance 0). A relative (%) tolerance goes in a note with
+      value null and an absent source. Tells callers whether unrounded requested widths can pass LVS.
+    used_by: [tests]
+
+layers:
+  layer.active:   {kind: layer, required: true, def: "Diffusion / active / oxide-definition layer (COMP, OD, diff).", used_by: [layers]}
+  layer.poly:     {kind: layer, required: true, def: "Gate poly.", used_by: [layers]}
+  layer.contact:  {kind: layer, required: true, def: "Contact cut from metal1 to active and poly.", used_by: [layers]}
+  layer.nwell:    {kind: layer, required: true, def: "N-well.", used_by: [layers]}
+  layer.pwell:
+    kind: layer
+    required: false
+    def: Drawn p-well, if the PDK has one (FreePDK45 does; many bulk PDKs use the substrate and draw none).
+    used_by: [layers]
+  layer.nimplant: {kind: layer, required: true, def: "N+ source/drain implant (NSD, nplus).", used_by: [layers]}
+  layer.pimplant: {kind: layer, required: true, def: "P+ source/drain implant (PSD, pplus).", used_by: [layers]}
+  layer.metal1:   {kind: layer, required: true, def: "First routing metal (the one contacts land on).", used_by: [layers]}
+  layer.via1:     {kind: layer, required: true, def: "Cut between metal1 and metal2.", used_by: [layers]}
+  layer.metal2:   {kind: layer, required: true, def: "Second metal.", used_by: [layers]}
+  layer.via2:     {kind: layer, required: true, def: "Cut between metal2 and metal3.", used_by: [layers]}
+  layer.metal3:   {kind: layer, required: true, def: "Third metal.", used_by: [layers]}
+  layer.via3:     {kind: layer, required: false, def: "Cut between metal3 and metal4 (the chain generator's power grid).", used_by: [layers]}
+  layer.metal4:   {kind: layer, required: false, def: "Fourth metal.", used_by: [layers]}
+  layer.via4:     {kind: layer, required: false, def: "Cut between metal4 and metal5.", used_by: [layers]}
+  layer.metal5:   {kind: layer, required: false, def: "Fifth metal.", used_by: [layers]}
+  layer.boundary:
+    kind: layer
+    required: false
+    def: Cell boundary layer (prBoundary). Often not in the deck; then an unused number checked to be ignored.
+    used_by: [layers]
+
+text:
+  text.metal1:
+    kind: layer
+    required: true
+    def: Layer/texttype the LVS deck reads metal1 pin labels from (FreePDK45 TEXT LAYER metal1 = 11, any type;
+      a deck may read datatype 0 text only, not Virtuoso's label purpose).
+    used_by: [labels]
+  text.metal2: {kind: layer, required: false, def: "Same for metal2.", used_by: [labels]}
+  text.metal3: {kind: layer, required: false, def: "Same for metal3.", used_by: [labels]}
+  text.metal4: {kind: layer, required: false, def: "Same for metal4.", used_by: [labels]}
+  text.metal5: {kind: layer, required: false, def: "Same for metal5 (the generator's power pins).", used_by: [labels]}
+
+devices:
+  device.nmos:
+    kind: device
+    required: true
+    def: The NMOS the generator draws. model = the name in the source netlist (CLIPGen transistor.nmos_name);
+      lvs_name = the deck's device, cited as the evidence for requires (the builder does not read it);
+      requires = layers that must cover the gate for that device to be extracted (FreePDK45 NMOS_VTG needs vtg);
+      gate_length = allowed L (nm); w_min = narrowest finger the deck allows for this device, if it is above
+      active.width_min.
+    used_by: [geometry, devices]
+  device.pmos:
+    kind: device
+    required: true
+    def: Same for the PMOS.
+    used_by: [geometry, devices]
+  device.finger_h_max:
+    kind: value
+    required: false
+    def: "Tallest finger the planner should draw, nm: the poly inside a finger adds RC that grows with its height. Needs
+      simulated device data (R x W, gate capacitance) to choose; the skill does not simulate. Present -> rules.FINGER_H_MAX
+      and the tallest default row fits two such fingers; absent -> tallest row = 5 x lowest row."
+    used_by: [geometry]
+
+rules:
+  # Active
+  active.width_min:          {kind: rule, required: true,  def: "Minimum active width (also the narrowest finger W).", used_by: [geometry]}
+  active.space_min:          {kind: rule, required: true,  def: "Minimum active-to-active spacing (tap to device).", used_by: [geometry]}
+  active.enc_by_well_min:
+    kind: rule
+    required: true
+    def: Minimum enclosure of active by its well (n-well around P+ active and n-taps; a drawn p-well around N+ active).
+      If the deck gives separate values, record the larger.
+    used_by: [geometry]
+  active.space_np_min:       {kind: rule, required: false, def: "Minimum N+ active to P+ active spacing, if above active.space_min.", used_by: [geometry]}
+  nwell.space_to_nactive_min:
+    kind: rule
+    required: false
+    def: Minimum spacing from an n-well edge to N+ active outside it. Sets how close NMOS active may
+      come to the gate-row well boundary. FreePDK45 has none (wells abut; the p-well enclosure applies).
+    used_by: [geometry]
+  # Well
+  well.space_n_to_p_min:
+    kind: rule
+    required: false
+    def: Minimum nwell-to-pwell spacing, and whether abutting wells are legal (record that as a note with evidence).
+      The template abuts the wells at the gate row.
+    used_by: [precondition]
+  # Poly
+  poly.gate_space_min:       {kind: rule, required: true,  def: "Minimum spacing of gate poly over active.", used_by: [geometry]}
+  poly.field_space_min:      {kind: rule, required: true,  def: "Minimum spacing of poly outside active.", used_by: [geometry]}
+  poly.endcap_min:           {kind: rule, required: true,  def: "Minimum poly extension past active (gate endcap).", used_by: [geometry]}
+  poly.active_ext_min:       {kind: rule, required: true,  def: "Minimum active extension past a gate (source/drain length).", used_by: [geometry]}
+  poly.space_to_active_min:  {kind: rule, required: true,  def: "Minimum spacing of field poly to active.", used_by: [geometry]}
+  # Implant
+  implant.gate_endcap_enc_min:
+    kind: rule
+    required: true
+    def: Minimum distance from the end of a gate (poly over active, along the poly) to the edge of its own implant,
+      i.e. how far the device implant must reach past the active toward the tap. FreePDK45 has one
+      implant-to-gate spacing rule (Implant.1) that bounds this.
+    used_by: [geometry]
+  implant.space_to_contact_min:
+    kind: rule
+    required: false
+    def: Minimum distance from an implant edge to a contact on active (a spacing in FreePDK45, an enclosure in some PDKs).
+    used_by: [geometry]
+  implant.space_to_opposite_active_min: {kind: rule, required: false, def: "Minimum spacing of an implant to active of the opposite type.", used_by: [geometry]}
+  implant.width_min:         {kind: rule, required: true,  def: "Minimum implant width.", used_by: [geometry]}
+  implant.enc_active_min:    {kind: rule, required: false, def: "Minimum implant enclosure of active (not all decks check it).", used_by: [geometry]}
+  # Contact
+  contact.size:              {kind: rule, required: true,  def: "Contact cut size (square).", used_by: [geometry]}
+  contact.space_min:         {kind: rule, required: true,  def: "Minimum contact-to-contact spacing.", used_by: [geometry]}
+  contact.space_to_gate_min: {kind: rule, required: true,  def: "Minimum spacing of a contact on active to gate poly.", used_by: [geometry]}
+  # Cuts above
+  via1.size:                 {kind: rule, required: true,  def: "Via1 cut size.", used_by: [geometry, wiring]}
+  via1.space_min:            {kind: rule, required: true,  def: "Minimum via1 spacing.", used_by: [geometry, wiring]}
+  via2.size:                 {kind: rule, required: true,  def: "Via2 cut size.", used_by: [geometry, wiring]}
+  via2.space_min:            {kind: rule, required: true,  def: "Minimum via2 spacing.", used_by: [geometry, wiring]}
+  via3.size:                 {kind: rule, required: false, def: "Via3 cut size.", used_by: [wiring]}
+  via3.space_min:            {kind: rule, required: false, def: "Minimum via3 spacing.", used_by: [wiring]}
+  via4.size:                 {kind: rule, required: false, def: "Via4 cut size.", used_by: [wiring]}
+  via4.space_min:            {kind: rule, required: false, def: "Minimum via4 spacing.", used_by: [wiring]}
+  # Metals
+  metal1.width_min:          {kind: rule, required: true,  def: "Minimum metal1 width.", used_by: [geometry]}
+  metal1.space_min:          {kind: rule, required: true,  def: "Minimum metal1 spacing.", used_by: [geometry]}
+  metal2.width_min:          {kind: rule, required: true,  def: "Minimum metal2 width.", used_by: [geometry]}
+  metal2.space_min:          {kind: rule, required: true,  def: "Minimum metal2 spacing.", used_by: [geometry, wiring]}
+  metal3.width_min:          {kind: rule, required: true,  def: "Minimum metal3 width.", used_by: [geometry, wiring]}
+  metal3.space_min:          {kind: rule, required: true,  def: "Minimum metal3 spacing.", used_by: [geometry, wiring]}
+  metal4.width_min:          {kind: rule, required: false, def: "Minimum metal4 width.", used_by: [wiring]}
+  metal4.space_min:          {kind: rule, required: false, def: "Minimum metal4 spacing.", used_by: [wiring]}
+  metal5.width_min:          {kind: rule, required: false, def: "Minimum metal5 width.", used_by: [wiring]}
+  metal5.space_min:          {kind: rule, required: false, def: "Minimum metal5 spacing.", used_by: [wiring]}
+  metal1.area_min:           {kind: rule, required: false, def: "Minimum metal1 area (nm^2); record 0 with a note if the deck has none.", used_by: [geometry, wiring]}
+  metal2.area_min:           {kind: rule, required: false, def: "Minimum metal2 area (nm^2).", used_by: [geometry, wiring]}
+  metal3.area_min:           {kind: rule, required: false, def: "Minimum metal3 area (nm^2).", used_by: [wiring]}
+  metal4.area_min:           {kind: rule, required: false, def: "Minimum metal4 area (nm^2).", used_by: [wiring]}
+  metal5.area_min:           {kind: rule, required: false, def: "Minimum metal5 area (nm^2).", used_by: [wiring]}
+  metal4.width_max:          {kind: rule, required: false, def: "Maximum metal4 width (power straps).", used_by: [wiring]}
+  metal5.width_max:          {kind: rule, required: false, def: "Maximum metal5 width (power straps).", used_by: [wiring]}
+
+electrical:
+  # Optional. Used only by the chain generator's electrical check (wire and via resistance, EM, IR drop). The
+  # builder writes rules.ELEC only when ALL of these are present: poly and metal1-5 sheet_res, metal1-5 thickness,
+  # contact and via1-4 resistance, process.em, process.wire_c, metal4.wire_c, poly.pad_res. Otherwise the module has
+  # no ELEC, derivation.txt lists what is missing, and the generator skips the check and says why.
+  # Look in the extraction deck (SVRF RESISTANCE SHEET / PEX THICKNESS, QRC or StarRC tech files), the LEF
+  # (contactResistance / RESISTANCE RPERCUT) and the PDK's reliability or design-rule manual. A value the PDK does not
+  # give may be an `assumption` source with its reason (a typical value for the node): the module reports it.
+  # The design current comes from the generator / CLIPGen, not from the PDK.
+  poly.sheet_res:   {kind: value, required: false, def: "Gate poly sheet resistance (silicided where the PDK silicides it), ohm/square.", used_by: [electrical]}
+  metal1.sheet_res: {kind: value, required: false, def: "Metal1 sheet resistance, ohm/square (extraction deck, e.g. SVRF RESISTANCE SHEET).", used_by: [electrical]}
+  metal2.sheet_res: {kind: value, required: false, def: "Metal2 sheet resistance, ohm/square.", used_by: [electrical]}
+  metal3.sheet_res: {kind: value, required: false, def: "Metal3 sheet resistance, ohm/square.", used_by: [electrical]}
+  metal4.sheet_res: {kind: value, required: false, def: "Metal4 sheet resistance, ohm/square (power straps).", used_by: [electrical]}
+  metal5.sheet_res: {kind: value, required: false, def: "Metal5 sheet resistance, ohm/square (power straps).", used_by: [electrical]}
+  poly.thickness:   {kind: value, required: false, def: "Poly thickness, nm (extraction deck, e.g. PEX THICKNESS ... NOMINAL).", used_by: [electrical]}
+  metal1.thickness: {kind: value, required: false, def: "Metal1 drawn thickness, nm (wire cross-section for EM).", used_by: [electrical]}
+  metal2.thickness: {kind: value, required: false, def: "Metal2 thickness, nm.", used_by: [electrical]}
+  metal3.thickness: {kind: value, required: false, def: "Metal3 thickness, nm.", used_by: [electrical]}
+  metal4.thickness: {kind: value, required: false, def: "Metal4 thickness, nm.", used_by: [electrical]}
+  metal5.thickness: {kind: value, required: false, def: "Metal5 thickness, nm.", used_by: [electrical]}
+  contact.resistance: {kind: value, required: false, def: "Resistance of one contact cut, ohm (LEF contactResistance or RESISTANCE RPERCUT, extraction deck).", used_by: [electrical]}
+  via1.resistance:  {kind: value, required: false, def: "Resistance of one via1 cut, ohm.", used_by: [electrical]}
+  via2.resistance:  {kind: value, required: false, def: "Resistance of one via2 cut, ohm.", used_by: [electrical]}
+  via3.resistance:  {kind: value, required: false, def: "Resistance of one via3 cut, ohm.", used_by: [electrical]}
+  via4.resistance:  {kind: value, required: false, def: "Resistance of one via4 cut, ohm.", used_by: [electrical]}
+  process.em:
+    kind: value
+    required: false
+    def: "Electromigration limits for wires and via cuts: {j_avg_ma_per_um2: average (DC) current density limit on the
+      drawn cross-section (wires) and cut area (vias) at t_ref_c, mA/um^2; rms_factor, peak_factor: RMS and peak
+      limits as multiples of the average; t_ref_c: temperature of the average limit, C; ea_ev, n: Black's-equation
+      activation energy and current exponent for derating the average limit above t_ref_c}. Reliability manual;
+      most open PDKs have none (then an assumption with a typical value for the node)."
+    used_by: [electrical]
+  process.wire_c:   {kind: value, required: false, def: "TOTAL capacitance per um of a minimum-width metal2/metal3 signal wire with a neighbour at minimum spacing on each side: ground (area + fringe) PLUS coupling to both neighbours, fF/um. The electrical check takes it as the whole load of a signal wire, so a ground-only value understates wiring delay. From the extraction deck's area, fringe and coupling models at minimum width and spacing, or an assumption.", used_by: [electrical]}
+  metal4.wire_c:
+    kind: value
+    required: false
+    def: "Metal4 bus capacitance, total as for process.wire_c (ground plus coupling to neighbours at minimum spacing): {fringe_ff_per_um: per um of length (fringe and coupling), area_ff_per_um2: per um of length per um of width}."
+    used_by: [electrical]
+  poly.pad_res:     {kind: value, required: false, def: "Resistance from a gate's contact pad into the device's poly, ohm (extraction of a drawn piece, or an assumption).", used_by: [electrical]}
+
+notes:
+  # Free text the builder does NOT read: record deck rules no role covers, so the report can name them.
+  note.via_multi_cut:        {kind: note, required: false, def: "Multi-cut via rules table.via_multi_cut cannot express (for example near large metal plates).", used_by: [report]}
+
+enclosures:
+  # value: {all: <min on every side>, opposite: <min on two opposite sides>} (end-of-line style rules
+  # such as FreePDK45's "0.035 on two opposite sides"). A plain all-around rule has opposite == all.
+  enc.active_contact:        {kind: enclosure, required: true,  def: "Active enclosure of a contact.", used_by: [geometry]}
+  enc.poly_contact:          {kind: enclosure, required: true,  def: "Poly enclosure of a contact (gate contact pad).", used_by: [geometry]}
+  enc.metal1_contact:        {kind: enclosure, required: true,  def: "Metal1 enclosure of a contact.", used_by: [geometry]}
+  enc.metal1_via1:           {kind: enclosure, required: true,  def: "Metal1 enclosure of via1.", used_by: [geometry]}
+  enc.metal2_via1:           {kind: enclosure, required: true,  def: "Metal2 enclosure of via1.", used_by: [geometry]}
+  enc.metal2_via2:           {kind: enclosure, required: true,  def: "Metal2 enclosure of via2.", used_by: [geometry]}
+  enc.metal3_via2:           {kind: enclosure, required: true,  def: "Metal3 enclosure of via2.", used_by: [geometry]}
+  enc.metal3_via3:           {kind: enclosure, required: false, def: "Metal3 enclosure of via3.", used_by: [geometry]}
+  enc.metal4_via3:           {kind: enclosure, required: false, def: "Metal4 enclosure of via3.", used_by: [wiring]}
+  enc.metal4_via4:           {kind: enclosure, required: false, def: "Metal4 enclosure of via4.", used_by: [wiring]}
+  enc.metal5_via4:           {kind: enclosure, required: false, def: "Metal5 enclosure of via4.", used_by: [wiring]}
+
+tables:
+  # Required: the chain generator sizes its wider wires (rail strips, taps, buses, straps) by these. When the deck
+  # has no such rule, give value: [] with an `absent` source; a missing table would let wide metal sit too close.
+  # wide_space value: list of {width: w nm (applies to metal WIDER than w), length: l nm parallel run (0 if none),
+  # space: s nm}, the wide-metal spacing steps.
+  table.metal1_wide_space:   {kind: table, required: true, def: "Spacing of wide metal1 by width (and parallel length).", used_by: [wiring]}
+  table.metal2_wide_space:   {kind: table, required: true, def: "Same for metal2.", used_by: [geometry, wiring]}
+  table.metal3_wide_space:   {kind: table, required: true, def: "Same for metal3.", used_by: [wiring]}
+  table.metal4_wide_space:   {kind: table, required: true, def: "Same for metal4 (power straps).", used_by: [wiring]}
+  table.metal5_wide_space:   {kind: table, required: true, def: "Same for metal5.", used_by: [wiring]}
+  # via_multi_cut value: list of {width: w nm, cuts: n, space: s nm}: a via1-via4 cut landing where the metal below
+  # or above is WIDER than w needs at least n cuts in that overlap, each within s nm (edge to edge) of another.
+  # One table for all four via layers; if they differ, keep the strictest row per width.
+  table.via_multi_cut:       {kind: table, required: true, def: "Minimum via cut count in wide metal (e.g. >= 2 cuts where metal is wider than 0.4 um).", used_by: [wiring]}

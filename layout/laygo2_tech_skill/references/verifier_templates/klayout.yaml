@@ -1,0 +1,23 @@
+# Verifier config template: KLayout (Ruby/Python DSL decks). Variable names are the deck's own:
+# read its header or runner script and map them here.
+backend: klayout
+gds_precision_m: <1.0e-9>           # the database unit of the PDK's own layouts
+klayout:
+  exe: <path/to/klayout>
+env: {}                             # e.g. RUBYLIB if the KLayout install lacks Ruby libraries the deck needs
+drc:
+  deck: <path/to/drc deck>
+  vars:                             # passed as -rd name=value; placeholders {gds} {top} {report} {rundir}
+    input: "{gds}"
+    report: "{report}"
+    topcell: "{top}"
+  waive: []                         # whole-die density/coverage rules only, by name, with a comment why
+lvs:
+  deck: <path/to/lvs deck>
+  vars:                             # placeholders also {netlist} {subckt} {extracted}
+    input: "{gds}"
+    topcell: "{top}"
+    schematic: "{netlist}"
+    report: "{report}"
+    target_netlist: "{extracted}"
+  fail_patterns: []                 # log lines the deck prints on a mismatch, e.g. ["Netlists don't match"]

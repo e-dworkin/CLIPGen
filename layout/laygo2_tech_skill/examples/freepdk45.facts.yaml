@@ -1,0 +1,319 @@
+# REFERENCE EXAMPLE shipped with the laygo2 tech skill: the FreePDK45 facts file, filled and validated.
+# Machine paths are placeholders (<FREEPDK45_ROOT>, <CLIPGEN>, <RUN_DIR>); line numbers and quotes refer to
+# FreePDK45's own decks and files and are real. Use it to see how each role is filled and cited; do not
+# copy values to another PDK. To validate it, copy it, fill the placeholders with a FreePDK45 install, a CLIPGen
+# checkout and a passing verify.json, then: python facts/validate.py <copy>
+# PDK facts: FreePDK45 (NCSU), for the laygo2 template builder. Roles: facts/roles.yaml.
+# Values are what the decks ENFORCE; "documented" records a rule text that differs.
+# Filled from the Calibre decks.
+pdk:
+  name: FreePDK45
+  root: <FREEPDK45_ROOT>        # the PDK install folder (NCSU FreePDK45)
+files:
+  drc: $root/ncsu_basekit/techfile/calibre/calibreDRC.rul
+  lvs: $root/ncsu_basekit/techfile/calibre/calibreLVS.rul
+  layers: $root/ncsu_basekit/techfile/calibre/layer.inc
+  clipgen: <CLIPGEN>/configs/freepdk45.json
+  xrc: $root/ncsu_basekit/techfile/calibre/calibrexRC.rul
+  lef: $root/osu_soc/lib/files/gscl45nm.lef
+  baseline: <RUN_DIR>/controls/baseline/run/verify.json   # a passing verify.json on this PDK
+
+facts:
+  # ------------------------------------------------------------------ process
+  process.grid:
+    value: 2.5
+    source:
+      - {file: drc, line: 868, quote: "OFFGRID active 5 5", rule: Grid.1}
+      - {file: lvs, line: 19, quote: "precision 2000"}
+      - {file: drc, line: 867, quote: "@All shapes must be on a 2.5 nm grid"}
+    derived: OFFGRID counts database units; at 2000 per um (0.5 nm) a 5-unit grid is 2.5 nm, as the rule text says.
+      The DRC deck uses the layout's own precision (LAYOUT USE DATABASE PRECISION YES).
+  process.gds_db_unit:
+    value: 5.0e-10
+    source:
+      - {file: lvs, line: 19, quote: "precision 2000"}
+      - {file: drc, line: 4, quote: "LAYOUT USE DATABASE PRECISION YES"}
+    derived: PRECISION 2000 per um = 0.5 nm database unit (the laygo2 export writes 0.5 nm).
+  process.lvs_w_tolerance:
+    value: 4
+    source:
+      - {file: lvs, line: 110, quote: "VARIABLE trace_delta 4e-9"}
+      - {file: lvs, line: 114, quote: "TRACE PROPERTY device_type(device_name) w w trace_delta ABSOLUTE"}
+    derived: trace_delta 4e-9 m = 4 nm, absolute, on W (and L) of every MOS (DMACRO FET_TRACE).
+
+  # ------------------------------------------------------------------ layers
+  # The decks give layer numbers only ("layer metal1 11") and read every datatype;
+  # drawn shapes use datatype 0.
+  layer.active:   {value: [1, 0],  source: {file: layers, line: 1,  quote: "layer active 1"},   note: "deck reads all datatypes; 0 used"}
+  layer.pwell:    {value: [2, 0],  source: {file: layers, line: 2,  quote: "layer pwell 2"},    note: "deck reads all datatypes; 0 used"}
+  layer.nwell:    {value: [3, 0],  source: {file: layers, line: 3,  quote: "layer nwell 3"},    note: "deck reads all datatypes; 0 used"}
+  layer.nimplant: {value: [4, 0],  source: {file: layers, line: 4,  quote: "layer nimplant 4"}, note: "deck reads all datatypes; 0 used"}
+  layer.pimplant: {value: [5, 0],  source: {file: layers, line: 5,  quote: "layer pimplant 5"}, note: "deck reads all datatypes; 0 used"}
+  layer.vtg:      {value: [6, 0],  source: {file: layers, line: 6,  quote: "layer vtg 6"},      note: "extra role: device recognition (device.*.requires)"}
+  layer.poly:     {value: [9, 0],  source: {file: layers, line: 9,  quote: "layer poly 9"},     note: "deck reads all datatypes; 0 used"}
+  layer.contact:  {value: [10, 0], source: {file: layers, line: 10, quote: "layer contact 10"}, note: "deck reads all datatypes; 0 used"}
+  layer.metal1:   {value: [11, 0], source: {file: layers, line: 11, quote: "layer metal1 11"},  note: "deck reads all datatypes; 0 used"}
+  layer.via1:     {value: [12, 0], source: {file: layers, line: 12, quote: "layer via1 12"},    note: "deck reads all datatypes; 0 used"}
+  layer.metal2:   {value: [13, 0], source: {file: layers, line: 13, quote: "layer metal2 13"},  note: "deck reads all datatypes; 0 used"}
+  layer.via2:     {value: [14, 0], source: {file: layers, line: 14, quote: "layer via2 14"},    note: "deck reads all datatypes; 0 used"}
+  layer.metal3:   {value: [15, 0], source: {file: layers, line: 15, quote: "layer metal3 15"},  note: "deck reads all datatypes; 0 used"}
+  layer.via3:     {value: [16, 0], source: {file: layers, line: 16, quote: "layer via3 16"},    note: "deck reads all datatypes; 0 used"}
+  layer.metal4:   {value: [17, 0], source: {file: layers, line: 17, quote: "layer metal4 17"},  note: "deck reads all datatypes; 0 used"}
+  layer.via4:     {value: [18, 0], source: {file: layers, line: 18, quote: "layer via4 18"},    note: "deck reads all datatypes; 0 used"}
+  layer.metal5:   {value: [19, 0], source: {file: layers, line: 19, quote: "layer metal5 19"},  note: "deck reads all datatypes; 0 used"}
+  layer.boundary:
+    value: [63, 0]
+    source:
+      - {kind: assumption, reason: "No boundary layer in the decks; 63 matches the OSU FreePDK45 cells."}
+      - {kind: tool_run, file: baseline, expect: pass, reason: "Calibre DRC/LVS pass with prBoundary on 63 (ignored)."}
+  text.metal1:
+    value: [11, 0]
+    source:
+      - {file: lvs, line: 22, quote: "TEXT LAYER metal1 metal2 metal3"}
+      - {file: layers, line: 11, quote: "layer metal1 11"}
+    note: "labels on the metal layer itself, any texttype; 0 used"
+  text.metal2:
+    value: [13, 0]
+    source:
+      - {file: lvs, line: 22, quote: "TEXT LAYER metal1 metal2 metal3"}
+      - {file: layers, line: 13, quote: "layer metal2 13"}
+    note: "any texttype; 0 used"
+  text.metal4:
+    value: [17, 0]
+    source:
+      - {file: lvs, line: 22, quote: "TEXT LAYER metal1 metal2 metal3 metal4 metal5"}
+      - {file: layers, line: 17, quote: "layer metal4 17"}
+    note: "any texttype; 0 used"
+  text.metal5:
+    value: [19, 0]
+    source:
+      - {file: lvs, line: 22, quote: "TEXT LAYER metal1 metal2 metal3 metal4 metal5"}
+      - {file: layers, line: 19, quote: "layer metal5 19"}
+    note: "any texttype; 0 used"
+  text.metal3:
+    value: [15, 0]
+    source:
+      - {file: lvs, line: 22, quote: "TEXT LAYER metal1 metal2 metal3"}
+      - {file: layers, line: 15, quote: "layer metal3 15"}
+    note: "any texttype; 0 used"
+
+  # ------------------------------------------------------------------ devices
+  device.nmos:
+    value: {model: nmos_vtg, lvs_name: NMOS_VTG, requires: [layer.vtg], gate_length: 50}
+    source:
+      - {file: clipgen, key: transistor.nmos_name, quote: nmos_vtg}
+      - {file: lvs, line: 105, quote: "device mn (NMOS_VTG) vtgngate poly (G)"}
+      - {file: lvs, line: 61, quote: "vtgngate = vtgngate_dev2 interact vtg"}
+      - {file: clipgen, key: transistor.l_um, quote: "0.05"}
+    note: The gate must interact vtg (lines 59-61); the template draws no vth or thkox, which would make it another device.
+  device.pmos:
+    value: {model: pmos_vtg, lvs_name: PMOS_VTG, requires: [layer.vtg], gate_length: 50}
+    source:
+      - {file: clipgen, key: transistor.pmos_name, quote: pmos_vtg}
+      - {file: lvs, line: 104, quote: "device mp (PMOS_VTG) vtgpgate poly (G)"}
+      - {file: lvs, line: 65, quote: "vtgpgate = vtgpgate_dev2 interact vtg"}
+      - {file: clipgen, key: transistor.l_um, quote: "0.05"}
+  device.finger_h_max:
+    value: 1750
+    source: {kind: assumption, reason: "Simulation study of FreePDK45 vtg devices (R x W NMOS 1157, PMOS 1824 ohm um;
+      fanout ~3.2 chains): poly RC inside a finger stays within 3% of a stage's driver-only delay up to 1750 nm."}
+
+  # ------------------------------------------------------------------ rules
+  active.width_min:          {value: 90,  source: {file: drc, line: 103, quote: "INTERNAL active < 0.09", rule: Active.1}}
+  active.space_min:          {value: 80,  source: {file: drc, line: 108, quote: "EXTERNAL active < 0.08", rule: Active.2}}
+  active.enc_by_well_min:    {value: 55,  source: {file: drc, line: 113, quote: "ENCLOSURE active well < 0.055", rule: Active.3}}
+  well.space_n_to_p_min:
+    value: 225
+    source:
+      - {file: drc, line: 63, quote: "EXTERNAL nwell pwell < 0.225", rule: Well.2}
+      - {kind: tool_run, file: baseline, expect: pass, reason: "the cmos template abuts pwell and nwell at the gate row"}
+    note: Abutting wells (spacing 0) are legal; EXTERNAL does not measure coincident edges.
+  poly.gate_space_min:       {value: 140, source: {file: drc, line: 78, quote: "EXTERNAL gate < 0.14", rule: Poly.2}}
+  poly.field_space_min:      {value: 75,  source: {file: drc, line: 98, quote: "EXTERNAL fieldpoly < 0.075", rule: Poly.6}}
+  poly.endcap_min:           {value: 50,  source: {file: drc, line: 83, quote: "ENCLOSURE active poly < 0.05", rule: Poly.3}}
+  poly.active_ext_min:       {value: 70,  source: {file: drc, line: 88, quote: "ENCLOSURE poly active < 0.07", rule: Poly.4}}
+  poly.space_to_active_min:  {value: 50,  source: {file: drc, line: 93, quote: "EXTERNAL poly active < 0.05", rule: Poly.5}}
+  implant.gate_endcap_enc_min:
+    value: 70
+    source: {file: drc, line: 123, quote: "EXTERNAL implant gate < 0.07", rule: Implant.1}
+    note: FreePDK45's only implant-to-gate rule; it bounds both the endcap and the side enclosure.
+  implant.space_to_contact_min: {value: 25, source: {file: drc, line: 128, quote: "EXTERNAL implant contact < 0.025", rule: Implant.2}}
+  implant.width_min:         {value: 45,  source: {file: drc, line: 138, quote: "INTERNAL implant < 0.045", rule: Implant.4}}
+  implant.enc_active_min:
+    value: 0
+    source: {kind: absent, reason: "No implant-encloses-active rule in calibreDRC.rul (searched Implant.*)."}
+  contact.size:              {value: 65,  source: {file: drc, line: 148, quote: "INTERNAL contact < 0.065", rule: Contact.1}}
+  contact.space_min:         {value: 75,  source: {file: drc, line: 153, quote: "EXTERNAL contact < 0.075", rule: Contact.2}}
+  contact.space_to_gate_min: {value: 35,  source: {file: drc, line: 173, quote: "EXTERNAL poly contact < 0.035", rule: Contact.6}}
+  via1.size:                 {value: 65,  source: {file: drc, line: 200, quote: "INTERNAL via1 < 0.065", rule: Via1.1}}
+  via1.space_min:            {value: 75,  source: {file: drc, line: 205, quote: "EXTERNAL via1 < 0.075", rule: Via1.2}}
+  via2.size:
+    value: 65
+    source: {file: drc, line: 242, quote: "INTERNAL via2 < 0.065", rule: Via2.1}
+    documented: {value: 70, source: {file: drc, line: 241, quote: "@Minimum width of via2 = 0.07"}}
+    note: the existing templates draw 70 nm via2 (the documented value)
+  via2.space_min:
+    value: 75
+    source: {file: drc, line: 247, quote: "EXTERNAL via2 < 0.075", rule: Via2.2}
+    documented: {value: 85, source: {file: drc, line: 246, quote: "@Minimum spacing of via2 = 0.085"}}
+  via3.size:
+    value: 65
+    source: {file: drc, line: 284, quote: "INTERNAL via3 < 0.065", rule: Via3.1}
+    documented: {value: 70, source: {file: drc, line: 283, quote: "@Minimum width of via3 = 0.07"}}
+  via3.space_min:
+    value: 75
+    source: {file: drc, line: 289, quote: "EXTERNAL via3 < 0.075", rule: Via3.2}
+    documented: {value: 85, source: {file: drc, line: 288, quote: "@Minimum spacing of via3 = 0.085"}}
+  via4.size:                 {value: 140, source: {file: drc, line: 319, quote: "INTERNAL via4 < 0.14", rule: Via4.1}}
+  via4.space_min:
+    value: 140
+    source: {file: drc, line: 324, quote: "EXTERNAL via4 < 0.14", rule: Via4.2}
+    documented: {value: 160, source: {file: drc, line: 323, quote: "@Minimum spacing of via4 = 0.16"}}
+  metal1.width_min:          {value: 65,  source: {file: drc, line: 178, quote: "INTERNAL metal1 < 0.065", rule: Metal1.1}}
+  metal1.space_min:          {value: 65,  source: {file: drc, line: 183, quote: "EXTERNAL metal1 < 0.065", rule: Metal1.2}}
+  metal2.width_min:          {value: 70,  source: {file: drc, line: 220, quote: "INTERNAL metal2 < 0.07", rule: Metal2.1}}
+  metal2.space_min:          {value: 70,  source: {file: drc, line: 225, quote: "EXTERNAL metal2 < 0.07", rule: Metal2.2}}
+  metal3.width_min:          {value: 70,  source: {file: drc, line: 262, quote: "INTERNAL metal3 < 0.07", rule: Metal3.1}}
+  metal3.space_min:          {value: 70,  source: {file: drc, line: 267, quote: "EXTERNAL metal3 < 0.07", rule: Metal3.2}}
+  metal4.width_min:          {value: 140, source: {file: drc, line: 304, quote: "INTERNAL metal4 < 0.14", rule: Metal4.1}}
+  metal4.space_min:          {value: 140, source: {file: drc, line: 309, quote: "EXTERNAL metal4 < 0.14", rule: Metal4.2}}
+  metal5.width_min:          {value: 140, source: {file: drc, line: 339, quote: "INTERNAL metal5 < 0.14", rule: Metal5.1}}
+  metal5.space_min:          {value: 140, source: {file: drc, line: 344, quote: "EXTERNAL metal5 < 0.14", rule: Metal5.2}}
+  metal1.area_min:
+    value: 0
+    source: {kind: absent, reason: "No metal area rule in calibreDRC.rul (only NET AREA RATIO antenna checks)."}
+  metal2.area_min:
+    value: 0
+    source: {kind: absent, reason: "No metal area rule in calibreDRC.rul."}
+
+  # ------------------------------------------------------------------ enclosures
+  enc.active_contact:
+    value: {all: 5, opposite: 5}
+    source: {file: drc, line: 163, quote: "ENCLOSURE contact active < 0.005", rule: Contact.4}
+  enc.poly_contact:
+    value: {all: 5, opposite: 5}
+    source: {file: drc, line: 168, quote: "ENCLOSURE contact poly < 0.005", rule: Contact.5}
+  enc.metal1_contact:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 189, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal1.3}
+  enc.metal1_via1:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 195, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal1.4}
+  enc.metal2_via1:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 231, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal2.3}
+  enc.metal2_via2:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 237, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal2.4}
+  enc.metal3_via2:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 273, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal3.3}
+  enc.metal3_via3:
+    value: {all: 0, opposite: 35}
+    source: {file: drc, line: 279, quote: "GOOD 0.00 0.035 OPPOSITE 0.00 0.035 OPPOSITE", rule: Metal3.4}
+  enc.metal4_via3:
+    value: {all: 0, opposite: 0}
+    source:
+      - {file: drc, line: 314, quote: "ENCLOSURE metal4 via3 < 0.0025", rule: Metal4.3}
+      - {file: drc, line: 299, quote: "NOT via3 metal4", rule: Via3.4}
+    derived: Only "via3 inside metal4" (Via3.4) is in effect, so the enforced enclosure is 0.
+    note: Metal4.3 measures ENCLOSURE metal4 via3 (metal4 inside via3), the reverse of its text, so it checks
+      nothing; the checked value is 0 (the skill's rule is to use what the deck checks). 140 nm straps with via stacks
+      were DRC/LVS clean (chain_gen --strap-width 140, 1 and 4 rows).
+  enc.metal4_via4:
+    value: {all: 0, opposite: 0}
+    source: {file: drc, line: 329, quote: "NOT via4 metal4", rule: Via4.3}
+    derived: No metal4-around-via4 rule; only Via4.3 (via4 inside metal4).
+    note: Unchecked by the deck, so 0; 140 nm straps were DRC/LVS clean.
+  enc.metal5_via4:
+    value: {all: 0, opposite: 0}
+    source:
+      - {file: drc, line: 349, quote: "ENCLOSURE metal5 via4 < 0.0025", rule: Metal5.3}
+      - {file: drc, line: 334, quote: "NOT via4 metal5", rule: Via4.4}
+    derived: Only "via4 inside metal5" (Via4.4) is in effect.
+    note: Metal5.3 is reversed like Metal4.3 and checks nothing, so 0; 140 nm straps were DRC/LVS clean.
+
+  # ------------------------------------------------------------------ wide-metal spacing
+  # "wider than w & longer than l": the check is SIZE BY w/2 UNDEROVER (width strictly above w) and parallel run
+  # LENGTH >= l (e.g. lines 532-538 for the first metal1 step).
+  table.metal1_wide_space:
+    value: [{width: 90, length: 300, space: 90}, {width: 270, length: 900, space: 270}, {width: 500, length: 1800, space: 500},
+            {width: 900, length: 2700, space: 900}, {width: 1500, length: 4000, space: 1500}]
+    source:
+      - {file: drc, line: 537, quote: "wider than 0.09 & longer than 0.3 = 0.09", rule: Metal1.5}
+      - {file: drc, line: 546, quote: "wider than 0.27 & longer than 0.9 = 0.27", rule: Metal1.6}
+      - {file: drc, line: 555, quote: "wider than 0.5 & longer than 1.8 = 0.5", rule: Metal1.7}
+      - {file: drc, line: 564, quote: "wider than 0.9 & longer than 2.7 = 0.9", rule: Metal1.8}
+      - {file: drc, line: 573, quote: "wider than 1.5 & longer than 4.0 = 1.5", rule: Metal1.9}
+  table.metal2_wide_space:
+    value: [{width: 90, length: 300, space: 90}, {width: 270, length: 900, space: 270}, {width: 500, length: 1800, space: 500},
+            {width: 900, length: 2700, space: 900}, {width: 1500, length: 4000, space: 1500}]
+    source:
+      - {file: drc, line: 582, quote: "wider than 0.09 & longer than 0.3 = 0.09", rule: Metal2.5}
+      - {file: drc, line: 591, quote: "wider than 0.27 & longer than 0.9 = 0.27", rule: Metal2.6}
+      - {file: drc, line: 600, quote: "wider than 0.5 & longer than 1.8 = 0.5", rule: Metal2.7}
+      - {file: drc, line: 609, quote: "wider than 0.9 & longer than 2.7 = 0.9", rule: Metal2.8}
+      - {file: drc, line: 618, quote: "wider than 1.5 & longer than 4.0 = 1.5", rule: Metal2.9}
+  table.metal3_wide_space:
+    value: [{width: 90, length: 300, space: 90}, {width: 270, length: 900, space: 270}, {width: 500, length: 1800, space: 500},
+            {width: 900, length: 2700, space: 900}, {width: 1500, length: 4000, space: 1500}]
+    source:
+      - {file: drc, line: 627, quote: "wider than 0.09 & longer than 0.3 = 0.09", rule: Metal3.5}
+      - {file: drc, line: 636, quote: "wider than 0.27 & longer than 0.9 = 0.27", rule: Metal3.6}
+      - {file: drc, line: 645, quote: "wider than 0.5 & longer than 1.8 = 0.5", rule: Metal3.7}
+      - {file: drc, line: 654, quote: "wider than 0.9 & longer than 2.7 = 0.9", rule: Metal3.8}
+      - {file: drc, line: 663, quote: "wider than 1.5 & longer than 4.0 = 1.5", rule: Metal3.9}
+  table.metal4_wide_space:
+    value: [{width: 270, length: 900, space: 270}, {width: 500, length: 1800, space: 500},
+            {width: 900, length: 2700, space: 900}, {width: 1500, length: 4000, space: 1500}]
+    source:
+      - {file: drc, line: 672, quote: "wider than 0.27 & longer than 0.9 = 0.27"}
+      - {file: drc, line: 681, quote: "wider than 0.5 & longer than 1.8 = 0.5"}
+      - {file: drc, line: 690, quote: "wider than 0.9 & longer than 2.7 = 0.9"}
+      - {file: drc, line: 699, quote: "wider than 1.5 & longer than 4.0 = 1.5"}
+  table.metal5_wide_space:
+    value: [{width: 270, length: 900, space: 270}, {width: 500, length: 1800, space: 500},
+            {width: 900, length: 2700, space: 900}, {width: 1500, length: 4000, space: 1500}]
+    source:
+      - {file: drc, line: 708, quote: "wider than 0.27 & longer than 0.9 = 0.27"}
+      - {file: drc, line: 717, quote: "wider than 0.5 & longer than 1.8 = 0.5"}
+      - {file: drc, line: 726, quote: "wider than 0.9 & longer than 2.7 = 0.9"}
+      - {file: drc, line: 735, quote: "wider than 1.5 & longer than 4.0 = 1.5"}
+
+  table.via_multi_cut:
+    value: []
+    source: {kind: absent, reason: "calibreDRC.rul has four rules per via (ViaN.1-N.4: width, spacing, inside the metal below and above); none asks for several cuts."}
+
+  # ------------------------------------------------------------------ electrical (optional)
+  metal1.sheet_res: {value: 0.38, source: {file: xrc, line: 49916, quote: "RESISTANCE SHEET metal1 [0.38 0]"}, note: "ohm/square"}
+  metal2.sheet_res: {value: 0.25, source: {file: xrc, line: 49917, quote: "RESISTANCE SHEET metal2 [0.25 0]"}, note: "ohm/square"}
+  metal3.sheet_res: {value: 0.25, source: {file: xrc, line: 49918, quote: "RESISTANCE SHEET metal3 [0.25 0]"}, note: "ohm/square"}
+  metal4.sheet_res: {value: 0.21, source: {file: xrc, line: 49919, quote: "RESISTANCE SHEET metal4 [0.21 0]"}, note: "ohm/square"}
+  metal5.sheet_res: {value: 0.21, source: {file: xrc, line: 49920, quote: "RESISTANCE SHEET metal5 [0.21 0]"}, note: "ohm/square"}
+  poly.sheet_res:   {value: 7.8, source: {file: xrc, line: 49915, quote: "RESISTANCE SHEET  poly [7.8 0]"}, note: "ohm/square"}
+  poly.thickness:   {value: 85,  source: {file: xrc, line: 276, quote: "PEX THICKNESS poly NOMINAL 0.085000"}}
+  metal1.thickness: {value: 130, source: {file: xrc, line: 278, quote: "PEX THICKNESS metal1 NOMINAL 0.130000"}}
+  metal2.thickness: {value: 140, source: {file: xrc, line: 280, quote: "PEX THICKNESS metal2 NOMINAL 0.140000"}}
+  metal3.thickness: {value: 140, source: {file: xrc, line: 282, quote: "PEX THICKNESS metal3 NOMINAL 0.140000"}}
+  metal4.thickness: {value: 280, source: {file: xrc, line: 284, quote: "PEX THICKNESS metal4 NOMINAL 0.280000"}}
+  metal5.thickness: {value: 280, source: {file: xrc, line: 286, quote: "PEX THICKNESS metal5 NOMINAL 0.280000"}}
+  # Via resistance: the OSU standard-cell LEF shipped with the PDK (the xRC deck's via resistance is per area and gives
+  # about 100 ohm per cut, far above these; the LEF values were chosen for the extraction, too).
+  contact.resistance: {value: 10.5,  source: {file: lef, line: 21, quote: "PROPERTY contactResistance 10.5 ;"}, note: "ohm per cut"}
+  via1.resistance:    {value: 5.69,  source: {file: lef, line: 36, quote: "PROPERTY contactResistance 5.69 ;"}}
+  via2.resistance:    {value: 11.39, source: {file: lef, line: 51, quote: "PROPERTY contactResistance 11.39 ;"}}
+  via3.resistance:    {value: 16.73, source: {file: lef, line: 66, quote: "PROPERTY contactResistance 16.73 ;"}}
+  via4.resistance:    {value: 21.44, source: {file: lef, line: 81, quote: "PROPERTY contactResistance 21.44 ;"}}
+  process.em:
+    value: {j_avg_ma_per_um2: 10.0, rms_factor: 3.0, peak_factor: 10.0, t_ref_c: 105.0, ea_ev: 0.9, n: 2.0}
+    source: {kind: assumption, reason: "FreePDK45 has no EM data. Typical 45 nm copper, 10-year life: average 1.0 MA/cm2
+      (10 mA/um2) at 105 C on the drawn cross-section / cut area; RMS 3x, peak 10x; Black's equation, 0.9 eV, n = 2."}
+  process.wire_c:
+    value: 0.2
+    source: {kind: assumption, reason: "Typical total capacitance of a minimum-width metal2/metal3 wire for the node, fF/um; not from the PDK."}
+  metal4.wire_c:
+    value: {fringe_ff_per_um: 0.15, area_ff_per_um2: 0.05}
+    source: {kind: assumption, reason: "Typical metal4 bus capacitance (fringe per um, area per um2)."}
+  poly.pad_res:
+    value: 4.769
+    source: {kind: assumption, reason: "Estimated from our own Calibre xRC extraction of a drawn chain (gate pad to each device); not a PDK value."}

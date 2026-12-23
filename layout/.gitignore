@@ -1,0 +1,9 @@
+# Run outputs (including exported chain parameters, out/params/) and local, per-machine files: tool logs can
+# contain license server paths, and laygo2_tech_skill/local/ holds PDK data that must not be committed.
+generator/out/
+*.env
+laygo2_tech_skill/runs/
+laygo2_tech_skill/local/
+
+# The bundled CLIPGen test designs live under a results/ folder, which CLIPGen's top-level .gitignore excludes.
+!/generator/test_data/clipgen/results/
